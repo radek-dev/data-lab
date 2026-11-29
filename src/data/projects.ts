@@ -84,6 +84,22 @@ export const projects: Project[] = [
     },
   },
   {
+    title: 'Correlation Playground',
+    summary: 'One synthetic dataset scored with all nine correlation measures, plus cases where each can mislead.',
+    technology: 'Marimo',
+    topics: ['Statistics', 'Correlation'],
+    tags: ['marimo', 'correlation', 'synthetic data'],
+    thumbnail: 'thumbnails/correlation-playground.svg',
+    question: 'How do the nine correlation measures compare on the same data, and where do they disagree?',
+    approach: 'Generate one synthetic table with numeric, binary, ordinal and categorical columns, then score every suitable pair with each measure and inspect failure cases.',
+    result: 'A scorecard and plots show which measure fits which data type, with computed examples of misleading coefficients.',
+    dataNotes: 'Synthetic data generated in the notebook, with a seed control and a CSV download. Descriptive only: no p-values, and no causal claims.',
+    links: {
+      notebook: 'https://molab.marimo.io/github/radek-dev/marimo-notebooks/blob/main/correlation_measures/synthetic_playground.py/wasm?mode=edit&show-code=true',
+      source: 'https://github.com/radek-dev/marimo-notebooks/tree/main/correlation_measures',
+    },
+  },
+  {
     title: 'The Central Limit Theorem',
     summary: 'A reproducible Quarto article that uses simulation to illustrate the central limit theorem.',
     technology: 'Quarto',

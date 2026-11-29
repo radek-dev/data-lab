@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="A grid of nine correlation scores computed on one dataset">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eff6ff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <g stroke="#14213d" stroke-width="2">
+    <rect x="150" y="55" width="100" height="70" rx="8" fill="#1d4ed8" fill-opacity=".85"/>
+    <rect x="270" y="55" width="100" height="70" rx="8" fill="#1d4ed8" fill-opacity=".6"/>
+    <rect x="390" y="55" width="100" height="70" rx="8" fill="#1d4ed8" fill-opacity=".25"/>
+    <rect x="150" y="145" width="100" height="70" rx="8" fill="#1d4ed8" fill-opacity=".6"/>
+    <rect x="270" y="145" width="100" height="70" rx="8" fill="#1d4ed8" fill-opacity=".4"/>
+    <rect x="390" y="145" width="100" height="70" rx="8" fill="#f59e0b" fill-opacity=".7"/>
+    <rect x="150" y="235" width="100" height="70" rx="8" fill="#1d4ed8" fill-opacity=".25"/>
+    <rect x="270" y="235" width="100" height="70" rx="8" fill="#f59e0b" fill-opacity=".7"/>
+    <rect x="390" y="235" width="100" height="70" rx="8" fill="#1d4ed8" fill-opacity=".4"/>
+  </g>
+  <g font-family="Georgia, serif" font-size="24" font-weight="700" fill="#14213d" text-anchor="middle">
+    <text x="200" y="98">.91</text><text x="320" y="98">.78</text><text x="440" y="98">.22</text>
+    <text x="200" y="188">.74</text><text x="320" y="188">.48</text><text x="440" y="188">.03</text>
+    <text x="200" y="278">.19</text><text x="320" y="278">.05</text><text x="440" y="278">.41</text>
+  </g>
+  <path d="M60 330H600" stroke="#14213d" stroke-width="2"/>
+</svg>
