@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Data Lab logo: a flask containing a bar chart">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5f3ff"/><stop offset="1" stop-color="#ddd6fe"/></linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="url(#bg)"/>
+  <path d="M33 92 52 54V28h24v26l19 38c4 8-1 14-9 14H42c-8 0-13-6-9-14Z" fill="#fff" fill-opacity=".7"/>
+  <path d="M41 76h46l8 16c4 8-1 14-9 14H42c-8 0-13-6-9-14Z" fill="#7c3aed" fill-opacity=".55"/>
+  <g fill="#14213d">
+    <rect x="46" y="90" width="9" height="12" rx="1.5"/><rect x="59" y="82" width="9" height="20" rx="1.5"/><rect x="72" y="86" width="9" height="16" rx="1.5"/>
+  </g>
+  <g fill="none" stroke="#14213d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52 28h24M52 28v26L33 92c-4 8 1 14 9 14h44c8 0 13-6 9-14L76 54V28"/>
+  </g>
+  <g fill="#fff" stroke="#14213d" stroke-width="3">
+    <circle cx="60" cy="62" r="3.5"/><circle cx="68" cy="50" r="3"/><circle cx="64" cy="38" r="2.5"/>
+  </g>
+</svg>

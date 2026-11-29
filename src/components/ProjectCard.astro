@@ -16,7 +16,13 @@ const items = [
 const primaryLink = items[0];
 ---
 
-<article class="card">
+<article
+  class="card"
+  data-card
+  data-technology={project.technology}
+  data-topics={project.topics.join('|')}
+  data-search={[project.title, project.summary, project.technology, ...project.topics, ...project.tags, project.question, project.approach, project.result, project.dataNotes].join(' ').toLowerCase()}
+>
   {primaryLink ? (
     <a class="thumbnail" href={primaryLink.href} aria-label={`${primaryLink.label}: ${project.title}`}>
       <img src={`${base}/${project.thumbnail}`} alt="" width="640" height="360" loading="lazy" />

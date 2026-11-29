@@ -8,7 +8,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const links = [
   { href: `${base}/`, label: 'Home' },
   { href: `${base}/projects/`, label: 'Projects' },
-  { href: `${base}/contents/`, label: 'Contents' },
   { href: `${base}/about/`, label: 'About' },
 ];
 ---
@@ -19,18 +18,18 @@ const links = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
-    <title>{title} | Notebook Gallery</title>
+    <link rel="icon" type="image/svg+xml" href={`${base}/logo.svg`} />
+    <title>{title} | Data Lab</title>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header"><div class="inner">
-      <a class="brand" href={`${base}/`}>Notebook Gallery</a>
+      <a class="brand" href={`${base}/`}><img src={`${base}/logo.svg`} alt="" width="32" height="32" />Data Lab</a>
       <nav aria-label="Main">
         {links.map((l) => (
           <a href={l.href} aria-current={Astro.url.pathname === l.href ? 'page' : undefined}>{l.label}</a>
         ))}
-        <a class="gh" href="https://github.com/radek-dev/notebook-gallery">GitHub repo</a>
+        <a class="gh" href="https://github.com/radek-dev/data-lab">GitHub repo</a>
       </nav>
     </div></header>
     <main id="main">
@@ -39,7 +38,7 @@ const links = [
     <footer>
       <p>
         © {new Date().getFullYear()} ·
-        <a href="https://github.com/radek-dev/notebook-gallery">Source on GitHub</a>
+        <a href="https://github.com/radek-dev/data-lab">Source on GitHub</a>
       </p>
     </footer>
   </body>
@@ -71,7 +70,8 @@ const links = [
   .site-header { position: sticky; top: 0; z-index: 10; background: rgba(255, 255, 255, .95); border-bottom: 1px solid var(--border); backdrop-filter: blur(6px); }
   .site-header .inner, main, footer { max-width: 68rem; margin: 0 auto; padding: 1rem 1.25rem; }
   .site-header .inner { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; justify-content: space-between; }
-  .brand { font-weight: 800; text-decoration: none; color: var(--fg); font-size: 1.1rem; }
+  .brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 800; text-decoration: none; color: var(--fg); font-size: 1.1rem; }
+  .brand img { display: block; }
   nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; align-items: center; }
   nav a { color: var(--muted); text-decoration: none; padding: .25rem 0; border-bottom: 2px solid transparent; }
   nav a:hover { color: var(--fg); }

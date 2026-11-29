@@ -100,6 +100,22 @@ export const projects: Project[] = [
     },
   },
   {
+    title: 'Public Data Sources for ML and Data Science',
+    summary: 'A curated Quarto guide to open dataset sources, from general repositories to government and cloud-hosted data.',
+    technology: 'Quarto',
+    topics: ['Data sources', 'Machine learning'],
+    tags: ['Quarto', 'data', 'datasets'],
+    thumbnail: 'thumbnails/ml-data-sources.svg',
+    question: 'Where can you find public data for ML and data science projects, and what should you check before using it?',
+    approach: 'Group well-known sources by type, with access methods in tables, and finish with a checklist for licence, provenance and bias.',
+    result: 'A starting map of repositories, government, domain-specific and cloud sources, plus a six-point checklist for responsible reuse.',
+    dataNotes: 'No data is bundled; every entry links to its source. A curated sample, not exhaustive, and licences must be confirmed on each source. Reproduce with uv sync && uv run quarto render.',
+    links: {
+      notebook: 'https://radek-dev.github.io/quarto-notebooks/ml-data-sources.html',
+      source: 'https://github.com/radek-dev/quarto-notebooks',
+    },
+  },
+  {
     title: 'Confidence Intervals Math Note',
     summary: 'A short Typst math note on confidence intervals for a mean, published as a PDF.',
     technology: 'Math Note',

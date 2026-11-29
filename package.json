@@ -1,5 +1,5 @@
 {
-  "name": "notebook-gallery",
+  "name": "data-lab",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -12,6 +12,6 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.3.8"
+    "astro": "^7.4.13"
   }
 }

@@ -1,8 +1,8 @@
-# Notebook Gallery
+# Data Lab
 
 A public portfolio that introduces my projects and links to interactive notebooks and apps.
 
-**Live site:** https://radek-dev.github.io/notebook-gallery/
+**Live site:** https://radek-dev.github.io/data-lab/
 
 The site is a static [Astro](https://astro.build) gallery and navigation hub. It does not run Python itself; each project card links out to where the work is hosted:
 
@@ -21,7 +21,7 @@ Requires Node.js 22.12 or later. Run from the project root:
 | Command | Action |
 | :-- | :-- |
 | `npm install` | Install dependencies |
-| `npm run dev` | Start the dev server at `localhost:4321/notebook-gallery/` |
+| `npm run dev` | Start the dev server at `localhost:4321/data-lab/` |
 | `npm run build` | Build the production site to `./dist/` |
 | `npm run preview` | Preview the production build locally |
 
