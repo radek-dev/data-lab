@@ -1,23 +1,30 @@
 ---
 import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <Layout title="About">
   <h1>About</h1>
   <p>
-    This gallery collects data projects in one place: interactive notebooks, apps
-    and math notes. The examples use synthetic data and are built to be reproduced.
+    Data Lab collects data projects in one place: interactive notebooks, apps,
+    articles and math notes. The examples use synthetic or illustrative data and are built to be reproduced.
+    The data sources article is a curated guide to public data and bundles none of it.
+  </p>
+  <h2>How to explore</h2>
+  <p>
+    On the <a href={`${base}/projects/`}>Projects</a> page, search by keyword or filter by technology and topic.
+    Selecting one highlights the options in the other that have matching projects.
   </p>
   <h2>How the projects are built</h2>
   <ul>
-    <li>Notebooks are written in <a href="https://marimo.io">marimo</a> or <a href="https://quarto.org">Quarto</a>, and apps in <a href="https://streamlit.io">Streamlit</a>.</li>
+    <li>Notebooks are written in <a href="https://marimo.io">Marimo</a>, articles in <a href="https://quarto.org">Quarto</a>, and apps in <a href="https://streamlit.io">Streamlit</a>.</li>
     <li>Math notes are typeset with <a href="https://typst.app">Typst</a>.</li>
     <li>Python environments are managed with <a href="https://docs.astral.sh/uv/">uv</a>, so each project can be reproduced with <code>uv sync</code>.</li>
     <li>All source code is public on GitHub.</li>
   </ul>
   <h2>Get in touch</h2>
   <p>
-    Find the code and open an issue or discussion on
+    Find the code and open an issue or discussion on{' '}
     <a href="https://github.com/radek-dev">GitHub</a>.
   </p>
 </Layout>

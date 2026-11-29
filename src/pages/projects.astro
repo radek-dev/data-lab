@@ -20,7 +20,7 @@ const count = (test: (p: (typeof projects)[number]) => boolean) => projects.filt
     </div>
 
     <div class="row">
-      <span class="row-label" id="technology-label">Technology</span>
+      <span class="row-label" id="technology-label">Technology:</span>
       <ul class="chips" data-chips="technology" aria-labelledby="technology-label">
         {technologies.map((t) => (
           <li><button type="button" aria-pressed="false" data-value={t}>{t} <span>{count((p) => p.technology === t)}</span></button></li>
@@ -28,7 +28,7 @@ const count = (test: (p: (typeof projects)[number]) => boolean) => projects.filt
       </ul>
     </div>
     <div class="row">
-      <span class="row-label" id="topic-label">Topic</span>
+      <span class="row-label" id="topic-label">Topic:</span>
       <ul class="chips" data-chips="topic" aria-labelledby="topic-label">
         {topics.map((t) => (
           <li><button type="button" aria-pressed="false" data-value={t}>{t} <span>{count((p) => p.topics.includes(t))}</span></button></li>
@@ -54,6 +54,26 @@ const count = (test: (p: (typeof projects)[number]) => boolean) => projects.filt
   // Technology and topic selections apply together: any chip within a group, and both groups must match.
   const selected: Record<string, Set<string>> = { technology: new Set(), topic: new Set() };
 
+  // A selection in one group highlights the options in the other group that its projects use, and scopes their counts.
+  const topicsOf = (c: HTMLElement) => c.dataset.topics!.split('|');
+  const groups = {
+    technology: { other: 'topic', has: (c: HTMLElement, v: string) => c.dataset.technology === v },
+    topic: { other: 'technology', has: (c: HTMLElement, v: string) => topicsOf(c).includes(v) },
+  } as const;
+  function highlightChips() {
+    for (const [name, g] of Object.entries(groups)) {
+      const chosen = selected[name];
+      const scoped = cards.filter((c) => chosen.size === 0 || [...chosen].some((v) => g.has(c, v)));
+      const target = groups[g.other as keyof typeof groups];
+      for (const b of root.querySelectorAll<HTMLButtonElement>(`[data-chips="${g.other}"] button`)) {
+        const n = scoped.filter((c) => target.has(c, b.dataset.value!)).length;
+        b.querySelector('span')!.textContent = String(n);
+        b.classList.toggle('available', chosen.size > 0 && n > 0);
+        b.classList.toggle('unavailable', chosen.size > 0 && n === 0);
+      }
+    }
+  }
+
   function update() {
     const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const techs = selected.technology;
@@ -68,6 +88,7 @@ const count = (test: (p: (typeof projects)[number]) => boolean) => projects.filt
       if (matches) shown++;
     }
     empty.hidden = shown > 0;
+    highlightChips();
     status.textContent = shown === cards.length
       ? `Showing all ${cards.length} projects.`
       : `Showing ${shown} of ${cards.length} projects.`;
@@ -101,14 +122,17 @@ const count = (test: (p: (typeof projects)[number]) => boolean) => projects.filt
   .bar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
   .search { position: relative; flex: 1 1 16rem; max-width: 26rem; }
   .search svg { position: absolute; left: 1rem; top: 50%; width: 1.1rem; height: 1.1rem; transform: translateY(-50%); fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
-  .search input { width: 100%; font: inherit; padding: .65rem 1rem .65rem 2.7rem; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--fg); box-sizing: border-box; }
+  .search input { width: 100%; font: inherit; padding: .65rem 1rem .65rem 2.7rem; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--fg); box-sizing: border-box; }
   .row { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline; margin-top: 1rem; }
-  .row-label { flex: 0 0 6rem; font-size: .9rem; font-weight: 600; }
+  .row-label { flex: 0 0 auto; box-sizing: border-box; width: 8rem; white-space: nowrap; text-align: center; font-size: .9rem; font-weight: 600; line-height: 1.2; padding: .4rem .6rem; border-radius: 6px; background: var(--accent-dark); color: #fff; }
   .chips { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; flex: 1 1 16rem; }
-  .chips button { font: inherit; font-size: .9rem; cursor: pointer; padding: .35rem .8rem; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--fg); }
-  .chips button:hover { background: var(--surface); }
-  .chips button[aria-pressed='true'] { background: #eaf0ff; border-color: var(--accent); color: var(--accent-dark); font-weight: 600; }
-  .chips span { color: var(--muted); font-size: .8rem; }
+  .chips button { font: inherit; font-size: .9rem; cursor: pointer; padding: .35rem .8rem; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--fg); }
+  .chips button:hover { background: var(--surface); border-color: var(--accent-dark); }
+  .chips button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+  .chips button.available { border-color: var(--accent); background: var(--tint); font-weight: 600; }
+  .chips button.unavailable { opacity: .4; }
+  .chips button[aria-pressed='true'] { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; font-weight: 600; opacity: 1; }
+  .chips span { opacity: .75; font-size: .8rem; }
   .status { min-height: 1.5em; font-size: .9rem; color: var(--muted); margin: .75rem 0 0; }
   .empty { color: var(--muted); }
   .empty button { font: inherit; cursor: pointer; background: none; border: 0; color: var(--accent); text-decoration: underline; padding: 0; }

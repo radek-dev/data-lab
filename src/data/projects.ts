@@ -1,7 +1,7 @@
 export interface Project {
   title: string;
   summary: string;
-  technology: 'marimo' | 'Streamlit' | 'Quarto' | 'Math Note';
+  technology: 'Marimo' | 'Streamlit' | 'Quarto' | 'Math Note';
   topics: string[];
   tags: string[];
   thumbnail: string;
@@ -22,7 +22,7 @@ export const projects: Project[] = [
   {
     title: 'Correlation Measures',
     summary: 'Nine interactive marimo notebooks exploring correlation, from Pearson and Spearman to distance correlation.',
-    technology: 'marimo',
+    technology: 'Marimo',
     topics: ['Statistics', 'Correlation'],
     tags: ['marimo', 'statistics', 'correlation'],
     thumbnail: 'thumbnails/correlation-measures.svg',
@@ -38,7 +38,7 @@ export const projects: Project[] = [
   {
     title: 'Sales Trends Explorer',
     summary: 'An interactive marimo notebook that explores trend and seasonality in sales.',
-    technology: 'marimo',
+    technology: 'Marimo',
     topics: ['Time series'],
     tags: ['marimo', 'time series', 'pandas'],
     thumbnail: 'thumbnails/sales-trends.svg',
@@ -70,7 +70,7 @@ export const projects: Project[] = [
   {
     title: 'Forecasting Walkthrough',
     summary: 'A marimo notebook that compares simple baseline forecasts with a trend-plus-seasonality model.',
-    technology: 'marimo',
+    technology: 'Marimo',
     topics: ['Time series', 'Forecasting'],
     tags: ['marimo', 'forecasting', 'WebAssembly'],
     thumbnail: 'thumbnails/forecasting.svg',
