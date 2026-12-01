@@ -14,11 +14,12 @@ const steps = [
 <Layout title="Home">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-text">
-    <p class="eyebrow">Notebooks · Apps · Math Notes</p>
-    <h1 id="hero-title">Notebooks, apps and math notes, <span>explained.</span></h1>
+    <p class="welcome"><small>Welcome to my corner of the internet</small></p>
+    <p class="eyebrow">Machine Learning · Data Science</p>
+    <h1 id="hero-title">Machine Learning and Data Science, <span>explained.</span></h1>
     <p class="lead">
-      A portfolio of data projects you can explore, run and inspect. Each project
-      states the question it asks, how it was approached, what it found, and its limitations.
+      Ever wondered how machine learning and data science actually work? Pull up a chair.
+      Every project starts with a question, shows how I tackled it, what turned up, and where it falls short, so you can poke around, run it and make up your own mind.
     </p>
     <div class="actions">
       <a class="btn primary" href={`${base}/projects/`}>Browse projects</a>
@@ -52,6 +53,7 @@ const steps = [
 
 <style>
   .hero { padding: 3.5rem 0 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; }
+  .welcome { margin: 0 0 .5rem; color: var(--muted); font-size: .85rem; }
   .hero-text { flex: 1 1 24rem; max-width: 46rem; }
   .hero-logo { flex: 0 0 auto; width: clamp(12rem, 28vw, 20rem); height: auto; }
   .eyebrow { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; margin: 0 0 .75rem; }
