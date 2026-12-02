@@ -2,6 +2,7 @@ export interface Project {
   title: string;
   summary: string;
   technology: 'Marimo' | 'Streamlit' | 'Quarto' | 'Math Note';
+  projectType: 'Theoretical' | 'Real Data';
   topics: string[];
   tags: string[];
   thumbnail: string;
@@ -23,6 +24,7 @@ export const projects: Project[] = [
     title: 'Correlation Measures',
     summary: 'Nine interactive marimo notebooks exploring correlation, from Pearson and Spearman to distance correlation.',
     technology: 'Marimo',
+    projectType: 'Theoretical',
     topics: ['Statistics', 'Correlation'],
     tags: ['marimo', 'statistics', 'correlation'],
     thumbnail: 'thumbnails/correlation-measures.svg',
@@ -39,6 +41,7 @@ export const projects: Project[] = [
     title: 'Sales Trends Explorer',
     summary: 'An interactive marimo notebook that explores trend and seasonality in sales.',
     technology: 'Marimo',
+    projectType: 'Theoretical',
     topics: ['Time series'],
     tags: ['marimo', 'time series', 'pandas'],
     thumbnail: 'thumbnails/sales-trends.svg',
@@ -55,6 +58,7 @@ export const projects: Project[] = [
     title: 'Customer Segments App',
     summary: 'A Streamlit app that clusters customers and lets you inspect each segment.',
     technology: 'Streamlit',
+    projectType: 'Theoretical',
     topics: ['Clustering'],
     tags: ['Streamlit', 'clustering', 'scikit-learn'],
     thumbnail: 'thumbnails/customer-segments.svg',
@@ -71,6 +75,7 @@ export const projects: Project[] = [
     title: 'Forecasting Walkthrough',
     summary: 'A marimo notebook that compares simple baseline forecasts with a trend-plus-seasonality model.',
     technology: 'Marimo',
+    projectType: 'Theoretical',
     topics: ['Time series', 'Forecasting'],
     tags: ['marimo', 'forecasting', 'WebAssembly'],
     thumbnail: 'thumbnails/forecasting.svg',
@@ -87,6 +92,7 @@ export const projects: Project[] = [
     title: 'Correlation Playground',
     summary: 'One synthetic dataset scored with all nine correlation measures, plus cases where each can mislead.',
     technology: 'Marimo',
+    projectType: 'Theoretical',
     topics: ['Statistics', 'Correlation'],
     tags: ['marimo', 'correlation', 'synthetic data'],
     thumbnail: 'thumbnails/correlation-playground.svg',
@@ -103,6 +109,7 @@ export const projects: Project[] = [
     title: 'The Central Limit Theorem',
     summary: 'A reproducible Quarto article that uses simulation to illustrate the central limit theorem.',
     technology: 'Quarto',
+    projectType: 'Theoretical',
     topics: ['Statistics', 'Sampling distributions'],
     tags: ['Quarto', 'statistics', 'uv'],
     thumbnail: 'thumbnails/central-limit-theorem.svg',
@@ -119,6 +126,7 @@ export const projects: Project[] = [
     title: 'Public Data Sources for ML and Data Science',
     summary: 'A curated Quarto guide to open dataset sources, from general repositories to government and cloud-hosted data.',
     technology: 'Quarto',
+    projectType: 'Real Data',
     topics: ['Data sources', 'Machine learning'],
     tags: ['Quarto', 'data', 'datasets'],
     thumbnail: 'thumbnails/ml-data-sources.svg',
@@ -135,6 +143,7 @@ export const projects: Project[] = [
     title: 'Confidence Intervals Math Note',
     summary: 'A short Typst math note on confidence intervals for a mean, published as a PDF.',
     technology: 'Math Note',
+    projectType: 'Theoretical',
     topics: ['Statistics', 'Confidence intervals'],
     tags: ['Typst', 'statistics', 'uv'],
     thumbnail: 'thumbnails/confidence-intervals.svg',

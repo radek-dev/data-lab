@@ -31,7 +31,7 @@ Pushing to `main` runs the workflow in `.github/workflows/deploy.yml`, which bui
 
 ## Adding a project
 
-Add an entry to `src/data/projects.ts`, and put its thumbnail in `public/thumbnails/`. Each project needs a title, short summary, `technology` (Marimo, Streamlit, Quarto or Math Note), `topics`, tags, thumbnail, and links (notebook, math note or app, source code). `technology` and `topics` drive the filters on the Projects page, so reuse existing topic names. For each project, also describe the question, approach, result, data sources, and limitations.
+Add an entry to `src/data/projects.ts`, and put its thumbnail in `public/thumbnails/`. Each project needs a title, short summary, `technology` (Marimo, Streamlit, Quarto or Math Note), `projectType` (Theoretical or Real Data), `topics`, tags, thumbnail, and links (notebook, math note or app, source code). `projectType`, `technology` and `topics` drive the filters on the Projects page, so reuse existing topic names. Use Theoretical for math notes and synthetic-data examples; use Real Data for real-dataset analyses and the public-data-sources guide. For each project, also describe the question, approach, result, data sources, and limitations.
 
 - **marimo notebook:** keep the `.py` file in a public repo and link to
   `https://molab.marimo.io/github/OWNER/REPO/blob/main/path/to/notebook.py`

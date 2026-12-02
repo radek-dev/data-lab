@@ -4,6 +4,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { projects } from '../data/projects';
 
 const technologies = [...new Set(projects.map((p) => p.technology))];
+const projectTypes = ['Theoretical', 'Real Data'] as const;
 const topics = [...new Set(projects.flatMap((p) => p.topics))].sort();
 const count = (test: (p: (typeof projects)[number]) => boolean) => projects.filter(test).length;
 ---
@@ -19,6 +20,14 @@ const count = (test: (p: (typeof projects)[number]) => boolean) => projects.filt
       </div>
     </div>
 
+    <div class="row">
+      <span class="row-label" id="project-type-label">Project type:</span>
+      <ul class="chips" data-chips="projectType" aria-labelledby="project-type-label">
+        {projectTypes.map((t) => (
+          <li><button type="button" aria-pressed="false" data-value={t}>{t} <span>{count((p) => p.projectType === t)}</span></button></li>
+        ))}
+      </ul>
+    </div>
     <div class="row">
       <span class="row-label" id="technology-label">Technology:</span>
       <ul class="chips" data-chips="technology" aria-labelledby="technology-label">
@@ -40,7 +49,7 @@ const count = (test: (p: (typeof projects)[number]) => boolean) => projects.filt
   </div>
 
   <div class="grid" data-grid>
-    {projects.map((p) => <ProjectCard project={p} />)}
+    {projects.map((p, i) => <ProjectCard project={p} loading={i < 3 ? 'eager' : 'lazy'} />)}
   </div>
   <p class="empty" data-empty hidden>No projects match. <button type="button" data-clear>Clear filters</button></p>
 </Layout>
@@ -51,39 +60,42 @@ const count = (test: (p: (typeof projects)[number]) => boolean) => projects.filt
   const search = root.querySelector<HTMLInputElement>('[data-search]')!;
   const status = root.querySelector<HTMLElement>('[data-status]')!;
   const empty = document.querySelector<HTMLElement>('[data-empty]')!;
-  // Technology and topic selections apply together: any chip within a group, and both groups must match.
-  const selected: Record<string, Set<string>> = { technology: new Set(), topic: new Set() };
-
-  // A selection in one group highlights the options in the other group that its projects use, and scopes their counts.
+  // Match any selection within a group, and all selected groups together.
+  const groupNames = ['projectType', 'technology', 'topic'] as const;
+  type GroupName = (typeof groupNames)[number];
+  const selected: Record<GroupName, Set<string>> = {
+    projectType: new Set(), technology: new Set(), topic: new Set(),
+  };
   const topicsOf = (c: HTMLElement) => c.dataset.topics!.split('|');
   const groups = {
-    technology: { other: 'topic', has: (c: HTMLElement, v: string) => c.dataset.technology === v },
-    topic: { other: 'technology', has: (c: HTMLElement, v: string) => topicsOf(c).includes(v) },
-  } as const;
+    projectType: { has: (c: HTMLElement, v: string) => c.dataset.projectType === v },
+    technology: { has: (c: HTMLElement, v: string) => c.dataset.technology === v },
+    topic: { has: (c: HTMLElement, v: string) => topicsOf(c).includes(v) },
+  };
+  const matchesGroup = (card: HTMLElement, name: GroupName) =>
+    selected[name].size === 0 || [...selected[name]].some((value) => groups[name].has(card, value));
+
   function highlightChips() {
-    for (const [name, g] of Object.entries(groups)) {
-      const chosen = selected[name];
-      const scoped = cards.filter((c) => chosen.size === 0 || [...chosen].some((v) => g.has(c, v)));
-      const target = groups[g.other as keyof typeof groups];
-      for (const b of root.querySelectorAll<HTMLButtonElement>(`[data-chips="${g.other}"] button`)) {
-        const n = scoped.filter((c) => target.has(c, b.dataset.value!)).length;
+    for (const name of groupNames) {
+      const others = groupNames.filter((other) => other !== name);
+      const hasSelection = others.some((other) => selected[other].size > 0);
+      const scoped = cards.filter((card) => others.every((other) => matchesGroup(card, other)));
+      for (const b of root.querySelectorAll<HTMLButtonElement>(`[data-chips="${name}"] button`)) {
+        const n = scoped.filter((c) => groups[name].has(c, b.dataset.value!)).length;
         b.querySelector('span')!.textContent = String(n);
-        b.classList.toggle('available', chosen.size > 0 && n > 0);
-        b.classList.toggle('unavailable', chosen.size > 0 && n === 0);
+        b.classList.toggle('available', hasSelection && n > 0);
+        b.classList.toggle('unavailable', hasSelection && n === 0);
       }
     }
   }
 
   function update() {
     const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const techs = selected.technology;
-    const tops = selected.topic;
     let shown = 0;
     for (const card of cards) {
       const matches =
         terms.every((t) => card.dataset.search!.includes(t)) &&
-        (techs.size === 0 || techs.has(card.dataset.technology!)) &&
-        (tops.size === 0 || card.dataset.topics!.split('|').some((t) => tops.has(t)));
+        groupNames.every((name) => matchesGroup(card, name));
       card.hidden = !matches;
       if (matches) shown++;
     }
@@ -94,14 +106,16 @@ const count = (test: (p: (typeof projects)[number]) => boolean) => projects.filt
       : `Showing ${shown} of ${cards.length} projects.`;
   }
 
-  for (const button of root.querySelectorAll<HTMLButtonElement>('[data-chips] button')) {
-    button.addEventListener('click', () => {
-      const set = selected[button.closest<HTMLElement>('[data-chips]')!.dataset.chips!];
-      const value = button.dataset.value!;
-      set.has(value) ? set.delete(value) : set.add(value);
-      button.setAttribute('aria-pressed', String(set.has(value)));
-      update();
-    });
+  for (const name of groupNames) {
+    for (const button of root.querySelectorAll<HTMLButtonElement>(`[data-chips="${name}"] button`)) {
+      button.addEventListener('click', () => {
+        const set = selected[name];
+        const value = button.dataset.value!;
+        set.has(value) ? set.delete(value) : set.add(value);
+        button.setAttribute('aria-pressed', String(set.has(value)));
+        update();
+      });
+    }
   }
   search.addEventListener('input', update);
   document.querySelector('[data-clear]')!.addEventListener('click', () => {
@@ -111,6 +125,7 @@ const count = (test: (p: (typeof projects)[number]) => boolean) => projects.filt
     update();
   });
 
+  update();
   root.hidden = false;
 </script>
 

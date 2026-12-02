@@ -3,8 +3,9 @@ import type { Project } from '../data/projects';
 
 interface Props {
   project: Project;
+  loading?: 'eager' | 'lazy';
 }
-const { project } = Astro.props;
+const { project, loading = 'lazy' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { links } = project;
 const items = [
@@ -20,15 +21,16 @@ const primaryLink = items[0];
   class="card"
   data-card
   data-technology={project.technology}
+  data-project-type={project.projectType}
   data-topics={project.topics.join('|')}
-  data-search={[project.title, project.summary, project.technology, ...project.topics, ...project.tags, project.question, project.approach, project.result, project.dataNotes].join(' ').toLowerCase()}
+  data-search={[project.title, project.summary, project.technology, project.projectType, ...project.topics, ...project.tags, project.question, project.approach, project.result, project.dataNotes].join(' ').toLowerCase()}
 >
   {primaryLink ? (
     <a class="thumbnail" href={primaryLink.href} aria-label={`${primaryLink.label}: ${project.title}`}>
-      <img src={`${base}/${project.thumbnail}`} alt="" width="640" height="360" loading="lazy" />
+      <img src={`${base}/${project.thumbnail}`} alt="" width="640" height="360" loading={loading} />
     </a>
   ) : (
-    <img src={`${base}/${project.thumbnail}`} alt="" width="640" height="360" loading="lazy" />
+    <img src={`${base}/${project.thumbnail}`} alt="" width="640" height="360" loading={loading} />
   )}
   <div class="body">
     <h3>{project.title}</h3>

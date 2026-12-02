@@ -6,25 +6,47 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <Layout title="About">
   <h1>About</h1>
   <p>
-    Data Lab explains machine learning and data science techniques through interactive notebooks, apps,
-    articles and math notes. The examples use synthetic or illustrative data and are built to be reproduced.
-    The data sources article is a curated guide to public data and bundles none of it.
+    I'm Radek Chramosil, a Machine Learning Engineer. My work combines machine learning, statistics and
+    software engineering to help businesses understand their customers, personalise experiences and
+    turn analytical ideas into dependable production systems.
+  </p>
+  <p>
+    My background spans software engineering, data engineering and applied ML, with experience across
+    retail and financial services and an MSc in Applied Statistics. That experience covers the ML lifecycle,
+    from data and feature pipelines to model evaluation, deployment, monitoring and retraining.
+    The focus throughout is on making analytical work reproducible, maintainable and useful to the people making decisions.
+  </p>
+  <h2>The idea behind Data Lab</h2>
+  <p>
+    Data Lab opens up the methods behind that work through interactive notebooks, apps,
+    articles and math notes. Explore machine learning, data science and statistics with code you can
+    run, assumptions you can inspect and clear explanations of what each example can and cannot tell you.
+  </p>
+  <p>
+    The current demos use synthetic or illustrative data; they are learning tools, not evidence of
+    measured business impact. The public-data-sources guide points to datasets for further exploration
+    but does not bundle or analyse them.
   </p>
   <h2>How to explore</h2>
   <p>
-    On the <a href={`${base}/projects/`}>Projects</a> page, search by keyword or filter by technology and topic.
-    Selecting one highlights the options in the other that have matching projects.
+    On the <a href={`${base}/projects/`}>Projects</a> page, search by keyword or filter by project type, technology and topic.
+    Selections highlight matching options in the other filter groups.
+    Theoretical projects include math notes and synthetic-data examples. Real Data includes the public-data-sources guide
+    and will also include future analyses using real datasets.
   </p>
   <h2>How the projects are built</h2>
   <ul>
-    <li>Notebooks are written in <a href="https://marimo.io">Marimo</a>, articles in <a href="https://quarto.org">Quarto</a>, and apps in <a href="https://streamlit.io">Streamlit</a>.</li>
+    <li>Notebooks use <a href="https://marimo.io">Marimo</a>, articles use <a href="https://quarto.org">Quarto</a>, and apps use <a href="https://streamlit.io">Streamlit</a>.</li>
     <li>Math notes are typeset with <a href="https://typst.app">Typst</a>.</li>
     <li>Python environments are managed with <a href="https://docs.astral.sh/uv/">uv</a>, so each project can be reproduced with <code>uv sync</code>.</li>
-    <li>All source code is public on GitHub.</li>
+    <li>All portfolio source code is public on GitHub.</li>
   </ul>
   <h2>Get in touch</h2>
   <p>
-    Find the code and open an issue or discussion on{' '}
+    To discuss machine learning engineering, data science or customer analytics, connect with me on{' '}
+    <a href="https://www.linkedin.com/in/chramosil/">LinkedIn</a> or{' '}
+    <a href="mailto:radek@chramosil.email">email me</a>.
+    For questions about the projects, find the code and open an issue on{' '}
     <a href="https://github.com/radek-dev">GitHub</a>.
   </p>
 </Layout>

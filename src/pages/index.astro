@@ -14,17 +14,20 @@ const steps = [
 <Layout title="Home">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-text">
-    <p class="welcome"><small>Welcome to my corner of the internet</small></p>
-    <p class="eyebrow">Machine Learning · Data Science</p>
-    <h1 id="hero-title">Machine Learning and Data Science, <span>explained.</span></h1>
+    <p class="welcome">I'm Radek Chramosil, a Machine Learning Engineer.</p>
+    <p class="eyebrow">Machine Learning · Data Science · Statistics</p>
+    <h1 id="hero-title">Turning data science into reliable systems and better decisions.</h1>
     <p class="lead">
-      Ever wondered how machine learning and data science actually work? Pull up a chair.
-      Every project starts with a question, shows how I tackled it, what turned up, and where it falls short, so you can poke around, run it and make up your own mind.
+      My work brings together machine learning, statistics and software engineering to help businesses understand their customers,
+      personalise experiences and turn analytical ideas into dependable production systems.
     </p>
     <div class="actions">
       <a class="btn primary" href={`${base}/projects/`}>Browse projects</a>
-      <a class="btn secondary" href="https://github.com/radek-dev/data-lab">View on GitHub</a>
     </div>
+    <p class="portfolio-intro">
+      Explore interactive projects covering the methods behind that work—from statistical foundations
+      to practical applications—with reproducible code and clear explanations of their limitations.
+    </p>
     </div>
     <img class="hero-logo" src={`${base}/logo.svg`} alt="Data Lab logo: a flask with a bar chart" width="320" height="320" />
   </section>
@@ -45,7 +48,7 @@ const steps = [
   <section aria-labelledby="featured-title">
     <h2 id="featured-title">Featured projects</h2>
     <div class="grid">
-      {projects.slice(0, 3).map((p) => <ProjectCard project={p} />)}
+      {projects.slice(0, 3).map((p) => <ProjectCard project={p} loading="eager" />)}
     </div>
     <p class="more"><a href={`${base}/projects/`}>See all projects →</a></p>
   </section>
@@ -58,8 +61,8 @@ const steps = [
   .hero-logo { flex: 0 0 auto; width: clamp(12rem, 28vw, 20rem); height: auto; }
   .eyebrow { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; margin: 0 0 .75rem; }
   h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 1rem; }
-  h1 span { color: var(--accent); }
-  .lead { font-size: 1.2rem; color: var(--muted); margin: 0 0 1.75rem; }
+  .lead { font-size: 1.2rem; color: var(--muted); margin: 0 0 1rem; }
+  .portfolio-intro { color: var(--muted); margin: 1.25rem 0 0; }
   .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
   .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
   .steps li { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
