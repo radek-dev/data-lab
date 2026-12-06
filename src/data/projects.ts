@@ -12,6 +12,7 @@ export interface Project {
   dataNotes: string;
   links: {
     notebook?: string;
+    article?: string;
     mathNote?: string;
     app?: string;
     source?: string;
@@ -118,7 +119,7 @@ export const projects: Project[] = [
     result: 'Skewness falls from about 2.0 at n = 1 to about 0.1 at n = 200.',
     dataNotes: 'Synthetic exponential data with a fixed seed. Reproduce with uv sync && uv run quarto render.',
     links: {
-      notebook: 'https://radek-dev.github.io/quarto-notebooks/clt.html',
+      article: 'https://radek-dev.github.io/quarto-notebooks/clt.html',
       source: 'https://github.com/radek-dev/quarto-notebooks',
     },
   },
@@ -135,7 +136,7 @@ export const projects: Project[] = [
     result: 'A starting map of repositories, government, domain-specific and cloud sources, plus a six-point checklist for responsible reuse.',
     dataNotes: 'No data is bundled; every entry links to its source. A curated sample, not exhaustive, and licences must be confirmed on each source. Reproduce with uv sync && uv run quarto render.',
     links: {
-      notebook: 'https://radek-dev.github.io/quarto-notebooks/ml-data-sources.html',
+      article: 'https://radek-dev.github.io/quarto-notebooks/ml-data-sources.html',
       source: 'https://github.com/radek-dev/quarto-notebooks',
     },
   },

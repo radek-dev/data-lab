@@ -9,7 +9,7 @@ const topics = [...new Set(projects.flatMap((p) => p.topics))].sort();
 const count = (test: (p: (typeof projects)[number]) => boolean) => projects.filter(test).length;
 ---
 
-<Layout title="Projects">
+<Layout title="Projects" description="Explore interactive machine learning and statistics notebooks, apps, articles and math notes, with source code, reproducible methods and explicit limitations.">
   <header class="page-heading" aria-labelledby="page-title">
     <p class="eyebrow">Machine Learning · Data Science · Statistics</p>
     <h1 id="page-title">Ideas made tangible with data</h1>

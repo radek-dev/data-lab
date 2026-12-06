@@ -9,8 +9,9 @@ const { project, loading = 'lazy' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { links } = project;
 const items = [
-  links.notebook && { label: 'View notebook', href: links.notebook },
-  links.mathNote && { label: 'Read math note', href: links.mathNote },
+  links.notebook && { label: 'Open notebook', href: links.notebook },
+  links.article && { label: 'Read article', href: links.article },
+  links.mathNote && { label: 'Read note (PDF)', href: links.mathNote },
   links.app && { label: 'Open app', href: links.app },
   links.source && { label: 'Source code', href: links.source },
 ].filter(Boolean) as { label: string; href: string }[];
@@ -57,6 +58,7 @@ const thumbnailDark = `${base}/${project.thumbnail.replace(/^thumbnails\//, 'thu
     <ul class="links">
       {items.map((i) => <li><a href={i.href}>{i.label}<span class="sr-only"> : {project.title}</span></a></li>)}
     </ul>
+    {project.technology === 'Streamlit' && <p class="launch-note">The app may need a moment to wake up after inactivity.</p>}
   </div>
 </article>
 
@@ -90,5 +92,6 @@ const thumbnailDark = `${base}/${project.thumbnail.replace(/^thumbnails\//, 'thu
   .links a { display: inline-flex; min-height: 2.4rem; align-items: center; padding: .3rem .7rem; border: 1px solid var(--border); border-radius: 6px; color: var(--fg); font-size: .82rem; font-weight: 600; text-decoration: none; transition: background .15s, border-color .15s, box-shadow .15s; }
   .links a:hover { border-color: var(--accent); background: var(--tint); box-shadow: 0 0 14px var(--soft-glow); }
   .links a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+  .body > p.launch-note { margin-top: .5rem; font-size: .8rem; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>

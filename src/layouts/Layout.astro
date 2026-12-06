@@ -2,9 +2,13 @@
 interface Props {
   title: string;
   description?: string;
+  noindex?: boolean;
 }
-const { title, description = 'Hands-on explanations of machine learning, data science and statistics, with notebooks and apps you can run and source you can read.' } = Astro.props;
+const { title, description = 'Hands-on explanations of machine learning, data science and statistics, with notebooks and apps you can run and source you can read.', noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pageTitle = `${title} | Data Lab`;
+const canonical = new URL(`${Astro.url.pathname.replace(/\/$/, '')}/`, Astro.site);
+const socialImage = new URL(`${base}/social-preview.png`, Astro.site);
 const links = [
   { href: `${base}/`, label: 'Home' },
   { href: `${base}/projects/`, label: 'Projects' },
@@ -18,8 +22,24 @@ const links = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical.href} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Data Lab" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={socialImage.href} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Data Lab: machine learning, data science and statistics, with a flask and bar chart logo." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage.href} />
+    <meta name="twitter:image:alt" content="Data Lab: machine learning, data science and statistics, with a flask and bar chart logo." />
     <link rel="icon" type="image/svg+xml" href={`${base}/logo.svg`} data-light-href={`${base}/logo.svg`} data-dark-href={`${base}/logo-dark.svg`} />
-    <title>{title} | Data Lab</title>
+    <title>{pageTitle}</title>
     <script is:inline>
       (function () {
         var saved = null;
