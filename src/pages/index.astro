@@ -5,9 +5,9 @@ import { projects } from '../data/projects';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const steps = [
-  { title: 'Explore', text: 'Browse projects, each with its question, approach, result and limitations.' },
-  { title: 'Interact', text: 'Run Marimo notebooks and Streamlit apps in your browser, or read Quarto articles and math notes.' },
-  { title: 'Inspect', text: 'Every project links to its source code and notes on its data.' },
+  { title: 'Explore', text: 'Browse projects, each with its question, approach, result and limitations.', label: 'Browse projects', href: `${base}/projects/#project-search` },
+  { title: 'Interact', text: 'Run Marimo notebooks and Streamlit apps in your browser, or read Quarto articles and math notes.', label: 'Try interactive demos', href: `${base}/projects/?technology=Marimo&technology=Streamlit` },
+  { title: 'Inspect', text: 'Every project links to its source code and notes on its data.', label: 'View source', href: 'https://github.com/radek-dev' },
 ];
 ---
 
@@ -22,7 +22,7 @@ const steps = [
       personalise experiences and turn analytical ideas into dependable production systems.
     </p>
     <div class="actions">
-      <a class="btn primary" href={`${base}/projects/`}>Browse projects</a>
+      <a class="btn primary" href={`${base}/projects/#project-search`}>Browse projects</a>
       <a class="btn secondary" href="mailto:radek@chramosil.email">Let's talk</a>
     </div>
     <p class="portfolio-intro">
@@ -30,10 +30,10 @@ const steps = [
       to practical applications—with reproducible code and clear explanations of their limitations.
     </p>
     </div>
-    <span class="hero-logo theme-logo" role="img" aria-label="Data Lab logo: a flask with a bar chart">
+    <a class="hero-logo theme-logo" href={`${base}/about/`} aria-label="About Data Lab">
       <img class="logo-light" src={`${base}/logo.svg`} alt="" width="320" height="320" />
       <img class="logo-dark" src={`${base}/logo-dark.svg`} alt="" width="320" height="320" />
-    </span>
+    </a>
   </section>
 
   <section aria-labelledby="how-title">
@@ -44,6 +44,7 @@ const steps = [
           <span class="num" aria-hidden="true">{i + 1}</span>
           <h3>{s.title}</h3>
           <p>{s.text}</p>
+          <a class="step-link" href={s.href}>{s.label}</a>
         </li>
       ))}
     </ol>
@@ -65,6 +66,7 @@ const steps = [
   .hero-logo { display: block; flex: 0 0 auto; width: clamp(12rem, 28vw, 20rem); aspect-ratio: 1; transition: filter 200ms ease; }
   .hero-logo img { display: block; width: 100%; height: 100%; }
   .hero-logo .logo-dark { display: none; }
+  .hero-logo:focus-visible { filter: drop-shadow(0 0 16px var(--heading-glow)); }
   :global(:root[data-theme='dark']) .hero-logo .logo-light { display: none; }
   :global(:root[data-theme='dark']) .hero-logo .logo-dark { display: block; }
   .eyebrow { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; margin: 0 0 .75rem; }
@@ -78,6 +80,8 @@ const steps = [
   .steps li { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease; }
   .steps h3 { margin: .5rem 0 .25rem; }
   .steps p { margin: 0; color: var(--muted); }
+  .step-link { display: inline-block; margin-top: 1rem; font-weight: 600; text-underline-offset: .2em; }
+  .steps li:focus-within { border-color: var(--accent); box-shadow: 0 8px 24px var(--heading-glow); }
   .num { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--btn-bg); color: #fff; font-weight: 700; transition: transform 200ms ease, box-shadow 200ms ease; }
   @media (hover: hover) and (pointer: fine) {
     .hero-logo:hover { filter: drop-shadow(0 0 16px var(--heading-glow)); }
