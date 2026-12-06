@@ -1,19 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Scatter plot with three colour-coded customer clusters">
-  <rect width="640" height="360" fill="#f1f5f9"/>
-  <g stroke="#d5dde8" stroke-width="1"><path d="M60 60H600M60 180H600M60 300H600M60 60V300M330 60V300M600 60V300"/></g>
-  <g fill="#1d4ed8" fill-opacity=".85">
-    <circle cx="130" cy="110" r="9"/><circle cx="165" cy="140" r="7"/><circle cx="110" cy="150" r="8"/><circle cx="150" cy="95" r="6"/><circle cx="190" cy="115" r="9"/><circle cx="135" cy="175" r="7"/><circle cx="175" cy="165" r="6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Three customer clusters">
+  <rect width="128" height="128" rx="18" fill="#eee9f8"/>
+  <g fill="none" stroke-width="2.5" stroke-dasharray="4 4">
+    <ellipse cx="43" cy="44" rx="24" ry="18" stroke="#68418f"/>
+    <ellipse cx="85" cy="48" rx="22" ry="18" stroke="#9272b8"/>
+    <ellipse cx="65" cy="84" rx="27" ry="17" stroke="#536f9e"/>
   </g>
-  <g fill="#f59e0b" fill-opacity=".9">
-    <circle cx="400" cy="130" r="9"/><circle cx="440" cy="105" r="7"/><circle cx="465" cy="150" r="9"/><circle cx="420" cy="170" r="6"/><circle cx="490" cy="115" r="7"/><circle cx="445" cy="190" r="8"/><circle cx="385" cy="95" r="6"/>
-  </g>
-  <g fill="#10b981" fill-opacity=".9">
-    <circle cx="300" cy="250" r="9"/><circle cx="340" cy="270" r="7"/><circle cx="270" cy="275" r="8"/><circle cx="325" cy="230" r="6"/><circle cx="365" cy="245" r="9"/><circle cx="295" cy="285" r="6"/><circle cx="385" cy="275" r="7"/>
-  </g>
-  <g fill="none" stroke-width="3" stroke-dasharray="8 6">
-    <ellipse cx="150" cy="135" rx="80" ry="60" stroke="#1d4ed8"/>
-    <ellipse cx="440" cy="145" rx="85" ry="62" stroke="#f59e0b"/>
-    <ellipse cx="330" cy="260" rx="85" ry="46" stroke="#10b981"/>
-  </g>
-  <g fill="#14213d"><circle cx="150" cy="135" r="5"/><circle cx="440" cy="145" r="5"/><circle cx="330" cy="260" r="5"/></g>
+  <g fill="#68418f"><circle cx="34" cy="42" r="4"/><circle cx="45" cy="34" r="4"/><circle cx="51" cy="49" r="4"/></g>
+  <g fill="#9272b8"><circle cx="78" cy="44" r="4"/><circle cx="89" cy="37" r="4"/><circle cx="94" cy="53" r="4"/></g>
+  <g fill="#536f9e"><circle cx="55" cy="84" r="4"/><circle cx="67" cy="76" r="4"/><circle cx="77" cy="89" r="4"/></g>
 </svg>

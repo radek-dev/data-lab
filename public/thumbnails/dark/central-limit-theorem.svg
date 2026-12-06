@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Histogram with a normal curve">
+  <rect width="128" height="128" rx="18" fill="#10243a"/>
+  <g stroke="#29415b" stroke-width="1.5"><path d="M22 36H106M22 60H106M22 84H106"/></g>
+  <g fill="#9d84c2" fill-opacity=".8">
+    <rect x="28" y="78" width="8" height="24" rx="2"/><rect x="38" y="62" width="8" height="40" rx="2"/>
+    <rect x="48" y="45" width="8" height="57" rx="2"/><rect x="58" y="35" width="8" height="67" rx="2"/>
+    <rect x="68" y="42" width="8" height="60" rx="2"/><rect x="78" y="59" width="8" height="43" rx="2"/>
+    <rect x="88" y="77" width="8" height="25" rx="2"/>
+  </g>
+  <path d="M23 95c13-2 18-21 28-34s18-19 25-16 13 19 28 49" fill="none" stroke="#8ab4f8" stroke-width="3" stroke-linecap="round"/>
+</svg>

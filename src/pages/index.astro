@@ -29,7 +29,10 @@ const steps = [
       to practical applications—with reproducible code and clear explanations of their limitations.
     </p>
     </div>
-    <img class="hero-logo" src={`${base}/logo.svg`} alt="Data Lab logo: a flask with a bar chart" width="320" height="320" />
+    <span class="hero-logo theme-logo" role="img" aria-label="Data Lab logo: a flask with a bar chart">
+      <img class="logo-light" src={`${base}/logo.svg`} alt="" width="320" height="320" />
+      <img class="logo-dark" src={`${base}/logo-dark.svg`} alt="" width="320" height="320" />
+    </span>
   </section>
 
   <section aria-labelledby="how-title">
@@ -58,17 +61,33 @@ const steps = [
   .hero { padding: 3.5rem 0 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; }
   .welcome { margin: 0 0 .5rem; color: var(--muted); font-size: .85rem; }
   .hero-text { flex: 1 1 24rem; max-width: 46rem; }
-  .hero-logo { flex: 0 0 auto; width: clamp(12rem, 28vw, 20rem); height: auto; }
+  .hero-logo { display: block; flex: 0 0 auto; width: clamp(12rem, 28vw, 20rem); aspect-ratio: 1; transition: filter 200ms ease; }
+  .hero-logo img { display: block; width: 100%; height: 100%; }
+  .hero-logo .logo-dark { display: none; }
+  :global(:root[data-theme='dark']) .hero-logo .logo-light { display: none; }
+  :global(:root[data-theme='dark']) .hero-logo .logo-dark { display: block; }
   .eyebrow { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; margin: 0 0 .75rem; }
   h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 1rem; }
   .lead { font-size: 1.2rem; color: var(--muted); margin: 0 0 1rem; }
   .portfolio-intro { color: var(--muted); margin: 1.25rem 0 0; }
   .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .actions .btn { transition: background 200ms ease, border-color 200ms ease, box-shadow 200ms ease; }
+  .actions .btn:focus-visible { border-color: var(--accent); box-shadow: 0 0 24px var(--heading-glow); }
   .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
-  .steps li { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+  .steps li { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease; }
   .steps h3 { margin: .5rem 0 .25rem; }
   .steps p { margin: 0; color: var(--muted); }
-  .num { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--btn-bg); color: #fff; font-weight: 700; }
+  .num { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--btn-bg); color: #fff; font-weight: 700; transition: transform 200ms ease, box-shadow 200ms ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .hero-logo:hover { filter: drop-shadow(0 0 16px var(--heading-glow)); }
+    .actions .btn:hover { border-color: var(--accent); box-shadow: 0 0 24px var(--heading-glow); }
+    .steps li:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 8px 24px var(--heading-glow); }
+    .steps li:hover .num { transform: scale(1.08); box-shadow: 0 0 14px var(--heading-glow); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-logo, .actions .btn, .steps li, .num { transition: none; }
+    .steps li:hover, .steps li:hover .num { transform: none; }
+  }
   .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
   .more { margin-top: 1.5rem; font-weight: 600; }
 </style>

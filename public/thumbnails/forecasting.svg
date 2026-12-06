@@ -1,16 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Forecast chart with a prediction band extending past historical data">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecfdf5"/><stop offset="1" stop-color="#d1fae5"/></linearGradient>
-  </defs>
-  <rect width="640" height="360" fill="url(#bg)"/>
-  <g stroke="#b7e4d0" stroke-width="1"><path d="M60 60H600M60 120H600M60 180H600M60 240H600M60 300H600"/></g>
-  <rect x="380" y="60" width="220" height="240" fill="#10b981" fill-opacity=".08"/>
-  <path d="M380 190 C430 160 480 140 540 110 L600 80 V160 C560 180 500 200 440 220 L380 215Z" fill="#10b981" fill-opacity=".25"/>
-  <path d="M60 260 C100 240 130 270 170 230 S240 190 280 210 S340 170 380 195" fill="none" stroke="#14213d" stroke-width="5" stroke-linecap="round"/>
-  <path d="M380 195 C430 185 480 160 540 135 S580 115 600 118" fill="none" stroke="#059669" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 8"/>
-  <path d="M380 60V300" stroke="#14213d" stroke-width="2" stroke-dasharray="4 4"/>
-  <g fill="#14213d" font-family="system-ui, sans-serif" font-size="16" font-weight="600">
-    <text x="90" y="95">History</text><text x="420" y="95" fill="#047857">Forecast</text>
-  </g>
-  <path d="M60 300H600M60 60V300" stroke="#14213d" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Time-series forecast with prediction band">
+  <rect width="128" height="128" rx="18" fill="#e9e9f8"/>
+  <g stroke="#d0c8df" stroke-width="1.5"><path d="M20 34H108M20 57H108M20 80H108M20 103H108"/></g>
+  <path d="M72 40V103H108V40Z" fill="#b9a7d6" fill-opacity=".25"/>
+  <path d="M20 87c12-18 17 10 27-4s14-29 25-20" fill="none" stroke="#493465" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M72 63c11-4 22-13 36-16v20c-13 3-24 11-36 13Z" fill="#8c75b7" fill-opacity=".35"/>
+  <path d="M72 63c11-4 22-10 36-12" fill="none" stroke="#68418f" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+  <path d="M72 37V106" stroke="#8b7c9f" stroke-width="2" stroke-dasharray="3 4"/>
 </svg>

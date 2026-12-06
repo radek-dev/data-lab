@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Point estimates with confidence intervals">
+  <rect width="128" height="128" rx="18" fill="#10243a"/>
+  <path d="M24 102H106" stroke="#526982" stroke-width="2" stroke-linecap="round"/>
+  <g stroke="#8ab4f8" stroke-width="3" stroke-linecap="round">
+    <path d="M38 40V66M32 40H44M32 66H44"/>
+    <path d="M63 31V68M57 31H69M57 68H69"/>
+    <path d="M88 52V88M82 52H94M82 88H94"/>
+  </g>
+  <g fill="#c3a9ed" stroke="#10243a" stroke-width="2">
+    <circle cx="38" cy="53" r="5"/><circle cx="63" cy="49" r="5"/><circle cx="88" cy="69" r="5"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Correlation matrix with nine cells">
+  <rect width="128" height="128" rx="18" fill="#10243a"/>
+  <g stroke="#10243a" stroke-width="3">
+    <rect x="25" y="25" width="23" height="23" rx="5" fill="#c3a9ed"/>
+    <rect x="52" y="25" width="23" height="23" rx="5" fill="#a88bd1"/>
+    <rect x="79" y="25" width="23" height="23" rx="5" fill="#6d5a91"/>
+    <rect x="25" y="52" width="23" height="23" rx="5" fill="#a88bd1"/>
+    <rect x="52" y="52" width="23" height="23" rx="5" fill="#806ca5"/>
+    <rect x="79" y="52" width="23" height="23" rx="5" fill="#526982"/>
+    <rect x="25" y="79" width="23" height="23" rx="5" fill="#6d5a91"/>
+    <rect x="52" y="79" width="23" height="23" rx="5" fill="#526982"/>
+    <rect x="79" y="79" width="23" height="23" rx="5" fill="#927ab9"/>
+  </g>
+</svg>

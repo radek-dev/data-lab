@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Three customer clusters">
+  <rect width="128" height="128" rx="18" fill="#10243a"/>
+  <g fill="none" stroke-width="2.5" stroke-dasharray="4 4">
+    <ellipse cx="43" cy="44" rx="24" ry="18" stroke="#c3a9ed"/>
+    <ellipse cx="85" cy="48" rx="22" ry="18" stroke="#8ab4f8"/>
+    <ellipse cx="65" cy="84" rx="27" ry="17" stroke="#83d6d1"/>
+  </g>
+  <g fill="#c3a9ed"><circle cx="34" cy="42" r="4"/><circle cx="45" cy="34" r="4"/><circle cx="51" cy="49" r="4"/></g>
+  <g fill="#8ab4f8"><circle cx="78" cy="44" r="4"/><circle cx="89" cy="37" r="4"/><circle cx="94" cy="53" r="4"/></g>
+  <g fill="#83d6d1"><circle cx="55" cy="84" r="4"/><circle cx="67" cy="76" r="4"/><circle cx="77" cy="89" r="4"/></g>
+</svg>

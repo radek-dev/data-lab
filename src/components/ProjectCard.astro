@@ -15,6 +15,8 @@ const items = [
   links.source && { label: 'Source code', href: links.source },
 ].filter(Boolean) as { label: string; href: string }[];
 const primaryLink = items[0];
+const thumbnailLight = `${base}/${project.thumbnail}`;
+const thumbnailDark = `${base}/${project.thumbnail.replace(/^thumbnails\//, 'thumbnails/dark/')}`;
 ---
 
 <article
@@ -27,23 +29,31 @@ const primaryLink = items[0];
 >
   {primaryLink ? (
     <a class="thumbnail" href={primaryLink.href} aria-label={`${primaryLink.label}: ${project.title}`}>
-      <img src={`${base}/${project.thumbnail}`} alt="" width="640" height="360" loading={loading} />
+      <img class="light-thumbnail" src={thumbnailLight} alt="" width="128" height="128" loading={loading} />
+      <img class="dark-thumbnail" src={thumbnailDark} alt="" width="128" height="128" loading={loading} />
     </a>
   ) : (
-    <img src={`${base}/${project.thumbnail}`} alt="" width="640" height="360" loading={loading} />
+    <span class="thumbnail" aria-hidden="true">
+      <img class="light-thumbnail" src={thumbnailLight} alt="" width="128" height="128" loading={loading} />
+      <img class="dark-thumbnail" src={thumbnailDark} alt="" width="128" height="128" loading={loading} />
+    </span>
   )}
   <div class="body">
+    <p class="meta">{project.technology}<span aria-hidden="true">·</span>{project.projectType}</p>
     <h3>{project.title}</h3>
     <p>{project.summary}</p>
     <ul class="tags" aria-label="Topics">
       {project.tags.map((t) => <li>{t}</li>)}
     </ul>
-    <dl>
-      <dt>Question</dt><dd>{project.question}</dd>
-      <dt>Approach</dt><dd>{project.approach}</dd>
-      <dt>Result</dt><dd>{project.result}</dd>
-      <dt>Data notes</dt><dd>{project.dataNotes}</dd>
-    </dl>
+    <details class="notes">
+      <summary>Project notes</summary>
+      <dl>
+        <dt>Question</dt><dd>{project.question}</dd>
+        <dt>Approach</dt><dd>{project.approach}</dd>
+        <dt>Result</dt><dd>{project.result}</dd>
+        <dt>Data notes</dt><dd>{project.dataNotes}</dd>
+      </dl>
+    </details>
     <ul class="links">
       {items.map((i) => <li><a href={i.href}>{i.label}<span class="sr-only"> : {project.title}</span></a></li>)}
     </ul>
@@ -51,19 +61,34 @@ const primaryLink = items[0];
 </article>
 
 <style>
-  .card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; background: var(--card); transition: box-shadow .2s, transform .2s; }
-  .card:hover { box-shadow: 0 8px 24px rgba(20, 33, 61, .1); transform: translateY(-2px); }
-  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
-  .thumbnail { display: block; }
-  .thumbnail:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: -3px; }
-  img { width: 100%; height: auto; display: block; }
-  .body { padding: 1rem; }
-  h3 { margin: 0 0 .5rem; }
-  ul { list-style: none; padding: 0; margin: .5rem 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-  .tags li { background: var(--tint); color: var(--tint-fg); border-radius: 999px; padding: .1rem .6rem; font-size: .85rem; }
-  dl { font-size: .9rem; margin: .5rem 0; }
-  dt { font-weight: 600; }
-  dd { margin: 0 0 .4rem; color: var(--muted); }
-  .links { gap: 1rem; }
+  .card { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); align-content: start; gap: .75rem 1.1rem; padding: .75rem; border: 1px solid transparent; border-radius: 12px; transition: background .2s, border-color .2s, box-shadow .2s; }
+  .card:focus-within { border-color: var(--accent); background: var(--surface); box-shadow: 0 8px 24px var(--heading-glow); }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover { border-color: var(--accent); background: var(--surface); box-shadow: 0 8px 24px var(--heading-glow); }
+  }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+  .thumbnail { display: block; width: 4.25rem; height: 4.25rem; overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: 0 0 16px var(--soft-glow); }
+  .thumbnail img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .thumbnail .dark-thumbnail { display: none; }
+  :global(:root[data-theme='dark']) .thumbnail .light-thumbnail { display: none; }
+  :global(:root[data-theme='dark']) .thumbnail .dark-thumbnail { display: block; }
+  .thumbnail:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+  .body { min-width: 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin: 0 0 .35rem; color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .meta span { color: var(--muted); }
+  h3 { margin: 0 0 .4rem; color: var(--fg); font-size: 1.2rem; }
+  .body > p:not(.meta) { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.55; }
+  ul { list-style: none; padding: 0; margin: .65rem 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .tags li { border: 1px solid var(--border); border-radius: 999px; padding: .08rem .5rem; color: var(--muted); font-size: .75rem; }
+  .notes { margin-top: .75rem; color: var(--muted); font-size: .86rem; }
+  .notes summary { width: fit-content; color: var(--accent); cursor: pointer; }
+  .notes summary:hover { color: var(--fg); }
+  dl { margin: .75rem 0 0; }
+  dt { color: var(--fg); font-weight: 600; }
+  dd { margin: 0 0 .55rem; }
+  .links { gap: .5rem; margin-top: .9rem; }
+  .links a { display: inline-flex; min-height: 2.4rem; align-items: center; padding: .3rem .7rem; border: 1px solid var(--border); border-radius: 6px; color: var(--fg); font-size: .82rem; font-weight: 600; text-decoration: none; transition: background .15s, border-color .15s, box-shadow .15s; }
+  .links a:hover { border-color: var(--accent); background: var(--tint); box-shadow: 0 0 14px var(--soft-glow); }
+  .links a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>

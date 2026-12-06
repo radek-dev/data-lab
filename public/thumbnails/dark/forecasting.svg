@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Time-series forecast with prediction band">
+  <rect width="128" height="128" rx="18" fill="#10243a"/>
+  <g stroke="#29415b" stroke-width="1.5"><path d="M20 34H108M20 57H108M20 80H108M20 103H108"/></g>
+  <path d="M72 40V103H108V40Z" fill="#8ab4f8" fill-opacity=".08"/>
+  <path d="M20 87c12-18 17 10 27-4s14-29 25-20" fill="none" stroke="#e4efff" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M72 63c11-4 22-13 36-16v20c-13 3-24 11-36 13Z" fill="#c3a9ed" fill-opacity=".3"/>
+  <path d="M72 63c11-4 22-10 36-12" fill="none" stroke="#c3a9ed" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+  <path d="M72 37V106" stroke="#8ab4f8" stroke-width="2" stroke-dasharray="3 4"/>
+</svg>

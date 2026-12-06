@@ -1,17 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Histograms converging to a normal bell curve">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5f3ff"/><stop offset="1" stop-color="#ede9fe"/></linearGradient>
-  </defs>
-  <rect width="640" height="360" fill="url(#bg)"/>
-  <g stroke="#d4cdf5" stroke-width="1"><path d="M60 60H600M60 180H600M60 300H600"/></g>
-  <g fill="#7c3aed" fill-opacity=".55">
-    <rect x="150" y="150" width="24" height="150"/><rect x="174" y="125" width="24" height="175"/><rect x="198" y="95" width="24" height="205"/>
-    <rect x="222" y="75" width="24" height="225"/><rect x="246" y="70" width="24" height="230"/><rect x="270" y="85" width="24" height="215"/>
-    <rect x="294" y="110" width="24" height="190"/><rect x="318" y="145" width="24" height="155"/><rect x="342" y="190" width="24" height="110"/>
-    <rect x="366" y="235" width="24" height="65"/><rect x="390" y="265" width="24" height="35"/><rect x="414" y="285" width="24" height="15"/>
-    <rect x="126" y="215" width="24" height="85"/><rect x="102" y="270" width="24" height="30"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Histogram with a normal curve">
+  <rect width="128" height="128" rx="18" fill="#eee9f8"/>
+  <g stroke="#d5cde4" stroke-width="1.5"><path d="M22 36H106M22 60H106M22 84H106"/></g>
+  <g fill="#8c75b7" fill-opacity=".72">
+    <rect x="28" y="78" width="8" height="24" rx="2"/><rect x="38" y="62" width="8" height="40" rx="2"/>
+    <rect x="48" y="45" width="8" height="57" rx="2"/><rect x="58" y="35" width="8" height="67" rx="2"/>
+    <rect x="68" y="42" width="8" height="60" rx="2"/><rect x="78" y="59" width="8" height="43" rx="2"/>
+    <rect x="88" y="77" width="8" height="25" rx="2"/>
   </g>
-  <path d="M90 298 C150 292 190 230 230 130 S270 62 290 62 S350 100 380 190 S450 290 540 298" fill="none" stroke="#14213d" stroke-width="5" stroke-linecap="round"/>
-  <text x="470" y="95" font-family="Georgia, serif" font-size="30" font-style="italic" fill="#14213d">N(μ, σ²/n)</text>
-  <path d="M60 300H600M60 60V300" stroke="#14213d" stroke-width="2"/>
+  <path d="M23 95c13-2 18-21 28-34s18-19 25-16 13 19 28 49" fill="none" stroke="#493465" stroke-width="3" stroke-linecap="round"/>
 </svg>
